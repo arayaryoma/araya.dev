@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="858" height="250" viewBox="0 0 858 250">
+	<rect width="100%" height="100%" fill="#ffffff" />
+	<path d="M45,40L34,40L34,182L45,182" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="square"
+		stroke-linejoin="miter" />
+	<text x="60" y="72" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="34"
+		font-style="italic" fill="#111">X</text>
+	<text x="60" y="120" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="34"
+		font-style="italic" fill="#111">Y</text>
+	<text x="60" y="168" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="34"
+		font-style="italic" fill="#111">Z</text>
+	<path d="M75,40L86,40L86,182L75,182" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="square"
+		stroke-linejoin="miter" />
+	<text x="120" y="120" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="34" fill="#111">=</text>
+	<text x="218" y="104" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="28"
+		fill="#111">1</text>
+	<path d="M166,114L270,114" stroke="#111" stroke-width="2.4" />
+	<text x="218" y="146" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="28"
+		fill="#111">0.17697</text>
+	<path d="M311,40L300,40L300,182L311,182" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="square"
+		stroke-linejoin="miter" />
+	<text x="386" y="72" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="28"
+		fill="#111">0.49000</text>
+	<text x="514" y="72" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="28"
+		fill="#111">0.31000</text>
+	<text x="642" y="72" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="28"
+		fill="#111">0.20000</text>
+	<text x="386" y="120" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="28"
+		fill="#111">0.17697</text>
+	<text x="514" y="120" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="28"
+		fill="#111">0.81240</text>
+	<text x="642" y="120" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="28"
+		fill="#111">0.01063</text>
+	<text x="386" y="168" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="28"
+		fill="#111">0.00000</text>
+	<text x="514" y="168" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="28"
+		fill="#111">0.01000</text>
+	<text x="642" y="168" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="28"
+		fill="#111">0.99000</text>
+	<path d="M717,40L728,40L728,182L717,182" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="square"
+		stroke-linejoin="miter" />
+	<path d="M783,40L772,40L772,182L783,182" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="square"
+		stroke-linejoin="miter" />
+	<text x="798" y="72" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="34"
+		font-style="italic" fill="#111">R</text>
+	<text x="798" y="120" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="34"
+		font-style="italic" fill="#111">G</text>
+	<text x="798" y="168" text-anchor="middle" font-family="Times New Roman, Nimbus Roman No9 L, serif" font-size="34"
+		font-style="italic" fill="#111">B</text>
+	<path d="M813,40L824,40L824,182L813,182" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="square"
+		stroke-linejoin="miter" />
+</svg>

@@ -1,0 +1,112 @@
+[
+  {
+    "section": "マンセル表色系",
+    "name": "munsell-system.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Munsell-system.svg",
+    "size": "600x600",
+    "license": "CC BY-SA 3.0",
+    "artist": "",
+    "page": "https://commons.wikimedia.org/wiki/File%3AMunsell-system.svg",
+    "bytes": 57659
+  },
+  {
+    "section": "マンセル表色系",
+    "name": "munsell-5-pb-5y.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Munsell_5_PB_5Y.png",
+    "size": "779x695",
+    "license": "CC BY-SA 3.0",
+    "artist": "Jacobolus",
+    "page": "https://commons.wikimedia.org/wiki/File%3AMunsell%205%20PB%205Y.png",
+    "bytes": 17798
+  },
+  {
+    "section": "マンセル表色系",
+    "name": "atlas-of-the-munsell-color-system-page-13.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Atlas_of_the_Munsell_Color_System_page_13.jpg",
+    "size": "1450x1127",
+    "license": "Public domain",
+    "artist": "Albert Henry Munsell (1858–1918)",
+    "page": "https://commons.wikimedia.org/wiki/File%3AAtlas%20of%20the%20Munsell%20Color%20System%20page%2013.jpg",
+    "bytes": 160897
+  },
+  {
+    "section": "RGB表色系",
+    "name": "colormatch.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Colormatch.svg",
+    "size": "311x220",
+    "license": "CC BY-SA 4.0",
+    "artist": "Maneesh",
+    "page": "https://commons.wikimedia.org/wiki/File%3AColormatch.svg",
+    "bytes": 19514
+  },
+  {
+    "section": "RGB表色系",
+    "name": "cie-1931-rgb-colour-matching-functions.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/CIE_1931_RGB_colour_matching_functions.svg",
+    "size": "576x432",
+    "license": "CC0",
+    "artist": "J.Voss",
+    "page": "https://commons.wikimedia.org/wiki/File%3ACIE%201931%20RGB%20colour%20matching%20functions.svg",
+    "bytes": 58842
+  },
+  {
+    "section": "RGB→XYZ",
+    "name": "cie-1931-xyz-color-matching-functions.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/CIE_1931_XYZ_Color_Matching_Functions.svg",
+    "size": "446x271",
+    "license": "CC BY-SA 4.0",
+    "artist": "User:Acdx",
+    "page": "https://commons.wikimedia.org/wiki/File%3ACIE%201931%20XYZ%20Color%20Matching%20Functions.svg",
+    "bytes": 55111
+  },
+  {
+    "section": "hsl/lch/lab",
+    "name": "hsl-color-solid-cylinder.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/HSL_color_solid_cylinder.png",
+    "size": "2400x1800",
+    "license": "CC BY-SA 3.0",
+    "artist": "SharkD",
+    "page": "https://commons.wikimedia.org/wiki/File%3AHSL%20color%20solid%20cylinder.png",
+    "bytes": 781126
+  },
+  {
+    "section": "hsl/lch/lab",
+    "name": "cielab-color-space-front-view.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/CIELAB_color_space_front_view.png",
+    "size": "1000x678",
+    "license": "CC BY-SA 4.0",
+    "artist": "Holger Everding",
+    "page": "https://commons.wikimedia.org/wiki/File%3ACIELAB%20color%20space%20front%20view.png",
+    "bytes": 170122
+  },
+  {
+    "section": "hsl/lch/lab",
+    "name": "cielab-color-space-top-view.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/CIELAB_color_space_top_view.png",
+    "size": "1000x965",
+    "license": "CC BY-SA 4.0",
+    "artist": "Holger kkk Everding",
+    "page": "https://commons.wikimedia.org/wiki/File%3ACIELAB%20color%20space%20top%20view.png",
+    "bytes": 433109
+  },
+  {
+    "section": "Oklab/Oklch",
+    "name": "oklab-vs-oklch-rgb.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Oklab_vs_oklch_rgb.svg",
+    "size": "1116x709",
+    "license": "CC0",
+    "artist": "KyleThayer",
+    "page": "https://commons.wikimedia.org/wiki/File%3AOklab%20vs%20oklch%20rgb.svg",
+    "bytes": 221542
+  },
+  {
+    "section": "Oklab/Oklch",
+    "name": "oklab-vs-lab-bins-of-rgb-colors.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Oklab_vs_LAB_Bins_of_RGB_Colors.png",
+    "size": "2545x1437",
+    "license": "CC0",
+    "artist": "KyleThayer",
+    "page": "https://commons.wikimedia.org/wiki/File%3AOklab%20vs%20LAB%20Bins%20of%20RGB%20Colors.png",
+    "bytes": 408703
+  }
+]

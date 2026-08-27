@@ -162,3 +162,12 @@
   border-radius: 2px;
   background-color: var(--color-accent);
 }
+
+/* rehype-katex wraps math in an inline span even in display mode, so without
+   this the equation would sit inside the surrounding text flow. */
+.markdown .katex:has(math[display="block"]) {
+  display: block;
+  text-align: center;
+  overflow-x: auto;
+  margin-block: 1.5em;
+}

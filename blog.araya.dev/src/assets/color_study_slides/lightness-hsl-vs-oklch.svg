@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="404" viewBox="0 0 830 404">
+<rect width="100%" height="100%" fill="#ffffff" />
+<text x="24" y="126" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="21" font-weight="600" fill="#111">HSL</text>
+<text x="24" y="150" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#555">lightness 50%</text>
+<rect x="132" y="92" width="104" height="104" fill="#ff0000" stroke="#00000022" />
+<text x="184" y="216" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.63</text>
+<rect x="246" y="92" width="104" height="104" fill="#ffff00" stroke="#00000022" />
+<text x="298" y="216" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.97</text>
+<rect x="360" y="92" width="104" height="104" fill="#00ff00" stroke="#00000022" />
+<text x="412" y="216" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.87</text>
+<rect x="474" y="92" width="104" height="104" fill="#00ffff" stroke="#00000022" />
+<text x="526" y="216" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.91</text>
+<rect x="588" y="92" width="104" height="104" fill="#0000ff" stroke="#00000022" />
+<text x="640" y="216" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.45</text>
+<rect x="702" y="92" width="104" height="104" fill="#ff00ff" stroke="#00000022" />
+<text x="754" y="216" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.70</text>
+<text x="24" y="280" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="21" font-weight="600" fill="#111">Oklch</text>
+<text x="24" y="304" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#555">L = 0.65</text>
+<rect x="132" y="246" width="104" height="104" fill="#ce6a8c" stroke="#00000022" />
+<text x="184" y="370" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.65</text>
+<rect x="246" y="246" width="104" height="104" fill="#c87a30" stroke="#00000022" />
+<text x="298" y="370" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.65</text>
+<rect x="360" y="246" width="104" height="104" fill="#859a33" stroke="#00000022" />
+<text x="412" y="370" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.65</text>
+<rect x="474" y="246" width="104" height="104" fill="#00a692" stroke="#00000022" />
+<text x="526" y="370" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.65</text>
+<rect x="588" y="246" width="104" height="104" fill="#3198d6" stroke="#00000022" />
+<text x="640" y="370" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.65</text>
+<rect x="702" y="246" width="104" height="104" fill="#9c7bd2" stroke="#00000022" />
+<text x="754" y="370" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="13" fill="#333">L* 0.65</text>
+<text x="184" y="76" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="14" fill="#111">0°</text>
+<text x="298" y="76" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="14" fill="#111">60°</text>
+<text x="412" y="76" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="14" fill="#111">120°</text>
+<text x="526" y="76" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="14" fill="#111">180°</text>
+<text x="640" y="76" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="14" fill="#111">240°</text>
+<text x="754" y="76" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="14" fill="#111">300°</text>
+<text x="24" y="42" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" fill="#555">同じ「明度」を指定した6色相 — 下の数値は Oklab の明度 L</text>
+</svg>

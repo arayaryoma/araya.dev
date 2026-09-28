@@ -1,7 +1,34 @@
 import DOMPurify from "dompurify";
 import { marked } from "marked";
+import { isDemoFence } from "../../blog.araya.dev/src/elements/demo-fence";
+import { defineElements } from "../../blog.araya.dev/src/elements";
+import { templates } from "../../blog.araya.dev/src/elements/templates";
 
-marked.use({ gfm: true, breaks: false });
+defineElements();
+
+marked.use({
+  gfm: true,
+  breaks: false,
+  renderer: {
+    code(token) {
+      if (!isDemoFence(token.lang)) return false;
+      // Same markup the blog's remark plugin produces (remark-render-demo.ts).
+      return `<render-demo><pre><code class="language-html">${escapeHtml(token.text)}</code></pre></render-demo>\n`;
+    },
+  },
+});
+
+const allowedAttributes = new Map(
+  templates.map(({ tagName, attributes }) => [tagName, new Set(attributes)]),
+);
+
+function escapeHtml(text: string): string {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
 
 export interface RenderOptions {
   /** Origin the published blog serves root-relative assets from. */
@@ -22,6 +49,14 @@ export function renderMarkdown(
   const fragment = DOMPurify.sanitize(html, {
     RETURN_DOM_FRAGMENT: true,
     ADD_ATTR: ["target"],
+    // Only the article elements the blog defines, each with only the
+    // attributes it declares; any other custom element is still dropped.
+    CUSTOM_ELEMENT_HANDLING: {
+      tagNameCheck: (tagName: string) => allowedAttributes.has(tagName),
+      attributeNameCheck: (name: string, tagName?: string) =>
+        tagName !== undefined &&
+        (allowedAttributes.get(tagName)?.has(name) ?? false),
+    },
   }) as unknown as DocumentFragment;
 
   for (const image of fragment.querySelectorAll("img")) {

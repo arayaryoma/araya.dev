@@ -30,6 +30,11 @@ export function badRequest(message: string): HttpError {
  * The client bundle is served from this origin, so `script-src 'self'` needs no
  * escape hatch. Preview images come from the published blog, from blob: URLs
  * for images uploaded in this session, and from data: URLs.
+ *
+ * Styles allow 'unsafe-inline' because <render-demo> previews exist to show
+ * what arbitrary article HTML and CSS render to, <style> and style="" included.
+ * Only the single admin can sign in, and scripts stay locked to 'self', so
+ * the worst an injected style can do is change how the editor looks.
  */
 export function securityHeaders(blogOrigin: string): Record<string, string> {
   const csp = [
@@ -39,7 +44,7 @@ export function securityHeaders(blogOrigin: string): Record<string, string> {
     "frame-ancestors 'none'",
     "object-src 'none'",
     "script-src 'self'",
-    "style-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${blogOrigin} https://avatars.githubusercontent.com`,
     "connect-src 'self'",
   ].join("; ");

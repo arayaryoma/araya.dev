@@ -7,53 +7,47 @@ description: "color_study の登壇資料。主にWebサービスを生業とす
 draft: true
 ---
 
-import ColorSwatch from "../../components/color-swatch.astro";
-
 2026年8月24日の[#color_study](https://web-study.connpass.com/event/403483/) の登壇資料
 
 この四角(背景)は何色でしょうか？
 
-<ColorSwatch background="#ffffff" color="black">
+<color-swatch background="#ffffff" color="black">
   #FFFFFF
-</ColorSwatch>
+</color-swatch>
 
 白、と答えると思います。
 ではこれは？
 
-<ColorSwatch background="#ff0000" color="white">
+<color-swatch background="#ff0000" color="white">
   #FF0000
-</ColorSwatch>
+</color-swatch>
 
 赤、ですね。
 これはどうでしょう。
 
-<ColorSwatch background="#ff8888" color="black">
+<color-swatch background="#ff8888" color="black">
   #FF8888
-</ColorSwatch>
+</color-swatch>
 
 ピンク、ライトピンク、桃色
 と呼ぶのが一般的でないでしょうか。
 
 では、これはどうでしょう。
 
-<ColorSwatch background="#ffd2d2" color="black">
+<color-swatch background="#ffd2d2" color="black">
   #FFD2D2
-</ColorSwatch>
+</color-swatch>
 
 これをWeb上でディスプレイで見ている人は薄いピンクに見えるか、環境や色覚特性によっては白に見えているかもしれません。
 この発表をプロジェクターに投影されたスクリーンで見ている人にはおそらくほぼ白に見えていると思います。
 
 どこまでが赤、どこまでがピンク、どこまでが白かは、表示環境や見る人によって変わってしまうということです。
 
-<ColorSwatch
-  background="linear-gradient(to right, #ff0000, #ffffff)"
-  color="black"
->
+<color-swatch background="linear-gradient(to right, #ff0000, #ffffff)" color="black">
   #FF0000 → #FFFFFF
-</ColorSwatch>
+</color-swatch>
 
 そもそも、赤とは、白とは、なんでしょうか。どうして `#FFFFFF`が白で、`#FF0000`が赤なのでしょうか。
-
 
 ところで、実は「赤」「黄赤」「黄」「緑」「青」「赤紫」の6色については、JISで「安全色」として色の範囲が定義されています。
 

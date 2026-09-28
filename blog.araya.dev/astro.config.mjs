@@ -4,6 +4,9 @@ import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import rehypeRaw from "rehype-raw";
+import { remarkRenderDemo } from "./src/lib/remark-render-demo";
+import { rehypeDeclarativeShadowDom } from "./src/lib/rehype-declarative-shadow-dom";
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN || undefined;
 
@@ -15,11 +18,29 @@ export default defineConfig({
   trailingSlash: "ignore",
   integrations: [mdx(), react()],
   markdown: {
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkMath, remarkRenderDemo],
     // MathML rather than KaTeX's HTML output: it needs neither katex.css nor
     // the ~270KB of KaTeX webfonts, and it inherits the page's text color, so
     // the light/dark tokens keep working without a KaTeX-specific override.
-    rehypePlugins: [[rehypeKatex, { output: "mathml" }]],
+    rehypePlugins: [
+      // Astro parses raw HTML only after the user plugins, but the DSD pass
+      // has to see the <color-swatch> written in .md posts as elements. The
+      // MDX node types pass through untouched; MDX inherits these plugins.
+      [
+        rehypeRaw,
+        {
+          passThrough: [
+            "mdxFlowExpression",
+            "mdxJsxFlowElement",
+            "mdxJsxTextElement",
+            "mdxTextExpression",
+            "mdxjsEsm",
+          ],
+        },
+      ],
+      rehypeDeclarativeShadowDom,
+      [rehypeKatex, { output: "mathml" }],
+    ],
   },
   site: SITE_ORIGIN,
 });

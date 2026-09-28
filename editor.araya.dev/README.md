@@ -153,6 +153,27 @@ public/     クライアントのビルド成果物（gitignore 済み、wrangle
 プレビューはブログ本体の `blog.araya.dev/src/styles/markdown.css` を
 そのまま `@import` しています。記事の見た目を変えたらプレビューにも自動で反映されます。
 
+## 記事で使えるカスタム要素
+
+記事の中で実際のレンダリング結果を見せるための要素は、Astro コンポーネントではなく
+Custom Elements として `blog.araya.dev/src/elements/` にあります。ブログとエディタの
+プレビューが同じ定義を読み込むので、MDX の `import` なしに `.md` の記事で使え、
+プレビューでも本番と同じように描画されます。
+
+shadow root の中身は各要素の `shadowHTML` 1 か所に書かれていて、ブログのビルドでは
+Declarative Shadow DOM としてサーバーレンダリングされ（JS なしでも描画されます）、
+エディタのプレビューではブラウザ側で同じ関数から描画されます。MDX は DSD を出力できないため、
+これらの要素を `.mdx` の記事で使うとビルドエラーになります（ルールはリポジトリ直下の `AGENTS.md`）。
+
+- `<color-swatch background="…" color="…">ラベル</color-swatch>`: 色見本。
+  Markdown の HTML ブロックとして扱わせるため、開始タグは 1 行に収め、中に空行を入れないでください。
+- ` ```html demo ` のコードブロック: 中の HTML / CSS を描画し、その下にソースを表示します
+  （`<render-demo>` に変換されます）。`<script>` と `on*` 属性は取り除かれます。
+
+プレビューの DOMPurify は `elements/templates.ts` の `tagName` / `attributes` だけを通します。
+要素を増やすときは `elements/templates.ts` に足すだけで、SSR にもエディタにも反映されます。
+手順と決まりごとは [`blog.araya.dev/src/elements/README.md`](../blog.araya.dev/src/elements/README.md) にあります。
+
 ## 既知の差分・制限
 
 - プレビューのコードブロックにシンタックスハイライトはありません。ブログのビルドでは

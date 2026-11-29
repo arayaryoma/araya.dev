@@ -1,0 +1,22 @@
+[Unit]
+Description=myip.araya.dev
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/myip
+# Started by hand with nohup, myip stayed down unnoticed once it died.
+Restart=always
+RestartSec=2
+
+# It only answers on 127.0.0.1:3001 and never touches the disk, so it gets no
+# account, no writable filesystem and no way to gain privileges.
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

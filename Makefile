@@ -66,8 +66,17 @@ deploy-pg: sshkey ## Deploy playground.araya.dev
 	${RSYNC_COMMON} ./playground.araya.dev/ ${SSH_USER}@${SERVER_IP}:${REMOTE_ROOT}/playground.araya.dev/
 
 .PHONY: deploy-myip
-deploy-myip: sshkey ## Deploy myip.araya.dev
-	${RSYNC_COMMON} ./myip.araya.dev/myip-araya-dev ${SSH_USER}@${SERVER_IP}:${REMOTE_ROOT}/myip.araya.dev/
+deploy-myip: sshkey ## Build myip.araya.dev on the server, install it and restart its systemd service
+	${RSYNC_COMMON} --exclude target ./myip.araya.dev/ ${SSH_USER}@${SERVER_IP}:${REMOTE_ROOT}/myip.araya.dev/
+	ssh -i ${SSH_KEY_PATH} ${SSH_USER}@${SERVER_IP} 'set -e; \
+		cd ${REMOTE_ROOT}/myip.araya.dev/myip-araya-dev; \
+		PATH="$$HOME/.cargo/bin:$$PATH" cargo build --release --locked; \
+		sudo install -m755 target/release/myip-araya-dev /usr/local/bin/myip; \
+		sudo install -m644 ../myip.service /etc/systemd/system/myip.service; \
+		sudo systemctl daemon-reload; \
+		sudo systemctl enable --quiet myip; \
+		sudo systemctl restart myip; \
+		systemctl is-active myip'
 
 .PHONY: blog-dev
 blog-dev: ## Start the blog watch server

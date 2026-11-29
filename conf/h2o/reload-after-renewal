@@ -1,0 +1,3 @@
+#!/bin/sh
+# h2o reads certificates only at startup, so a renewed one needs a reload.
+exec systemctl reload h2o

@@ -28,11 +28,17 @@ git init -q "$src"
 git -C "$src" fetch -q --depth 1 https://github.com/h2o/h2o.git "$H2O_COMMIT"
 git -C "$src" checkout -q FETCH_HEAD
 
-cmake -S "$src" -B "$src/build" \
+# Spelled without -S, -B, --parallel and --install, which the CMake on older
+# Ubuntu LTS releases predates.
+mkdir "$src/build"
+cd "$src/build"
+cmake \
 	-DCMAKE_BUILD_TYPE=Release \
 	-DCMAKE_INSTALL_PREFIX=/usr/local \
-	-DWITH_MRUBY=ON
-cmake --build "$src/build" --parallel "$(nproc)"
-cmake --install "$src/build"
+	-DWITH_MRUBY=ON \
+	..
+make -j "$(nproc)"
+make install
+cd /
 
 mkdir -p /var/logs

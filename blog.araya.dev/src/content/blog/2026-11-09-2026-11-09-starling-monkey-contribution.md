@@ -7,7 +7,7 @@ date: "2026-11-09"
 
 Starling MonkeyはBytecode Alliance下にあるJSRuntimeで、wasm componentとしてcompile可能であり、Fastly ComputeのJS Runtimeなどで用いられている。
 
-内部的にはJS EngineはSpider Monkeyを用いており、fetchなどのDOM相当、つまりWinterTCで取り扱われるようなAPIはStarling Monkeyで実装している。
+内部的にはJS EngineはSpider Monkeyを用いており、fetchなどのブラウザで言えばWHATWGで仕様が作られるようなAPI、つまりWinterTCで取り扱われるようなAPIはStarling Monkeyで実装している。
 
 今回出したPRはRequest/Responseを `text()` や `json()` でdecodeする際にUTF-8の扱いを[WHATWGのencoding spec](https://encoding.spec.whatwg.org/#utf-8-decode)に揃えるものだ。
 

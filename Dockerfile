@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ADD ./scripts/setup-server /scripts/
 RUN chmod +x /scripts/setup-server

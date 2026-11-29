@@ -1,9 +1,15 @@
 SHELL := /bin/bash
 
+comma := ,
+empty :=
+space := $(empty) $(empty)
+
 SERVER_IP ?= 52.69.164.172
 SSH_USER ?= ubuntu
 SSH_KEY_PATH ?= /tmp/araya_dev_id_ed25519
-OP_PRIVATE_KEY_REF ?= op://Private/default/private key
+# ssh-format=openssh: op otherwise returns PKCS#8, which OpenSSH cannot load
+# for ed25519 keys.
+OP_PRIVATE_KEY_REF ?= op://Private/default/private key?ssh-format=openssh
 
 REMOTE_ROOT ?= /var/www/araya.dev
 LOCAL_ROOT ?= .
@@ -111,15 +117,19 @@ start-prod: ## Start production nginx
 restart-prod: ## Reload production nginx
 	sudo nginx -s reload
 
+CERT_WEBROOT := /var/www/araya.dev/www.araya.dev
+CERT_DOMAINS := araya.dev playground.araya.dev blog.araya.dev myip.araya.dev
+# The server runs certbot 0.31, which saves --webroot-path for only the last
+# -d it was given and then fails to renew the others, so every name is mapped
+# explicitly. Running this target fixes a renewal config broken that way.
+CERT_WEBROOT_MAP := {$(subst $(space),$(comma),$(foreach d,$(CERT_DOMAINS),"$(d)":"$(CERT_WEBROOT)"))}
+
 .PHONY: certificate
-certificate: ## Issue/renew araya.dev certificates with certbot
+certificate: ## Issue/renew araya.dev certificates with certbot (run on the server)
 	sudo certbot certonly \
 	--expand \
 	--webroot \
-	--webroot-path /var/www/araya.dev/www.araya.dev/ \
-	-d araya.dev \
-	-d playground.araya.dev \
-	-d blog.araya.dev \
+	--webroot-map '$(CERT_WEBROOT_MAP)' \
 	--agree-tos \
 	--non-interactive \
 	--cert-name araya.dev

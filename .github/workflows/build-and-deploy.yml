@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
 
+# Neither job writes back to GitHub. Without this the token gets the repo-wide
+# default, which may include write access.
+permissions:
+  contents: read
+
 jobs:
   deploy-blog:
     runs-on: ubuntu-latest
@@ -14,6 +19,10 @@ jobs:
       REMOTE_ROOT: /var/www/araya.dev
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          # The whole checkout is rsynced to the server below; a persisted token
+          # would land in .git/config there.
+          persist-credentials: false
       # Must run before setup-node: `cache: pnpm` invokes `pnpm store path`.
       # The pnpm version comes from the packageManager field in package.json.
       - name: Setup pnpm
@@ -39,7 +48,7 @@ jobs:
           chmod 600 ~/.ssh/key
       - name: Deploy all
         run: |
-          rsync --exclude "**/node_modules" --delete -r -e "ssh -i ~/.ssh/key" ./ ${SSH_USER}@${SERVER_IP}:${REMOTE_ROOT}/
+          rsync --exclude "**/node_modules" --exclude ".git" --delete -r -e "ssh -i ~/.ssh/key" ./ ${SSH_USER}@${SERVER_IP}:${REMOTE_ROOT}/
 
   deploy-editor:
     runs-on: ubuntu-latest
@@ -59,6 +68,8 @@ jobs:
           fi
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         if: steps.guard.outputs.configured == 'true'
+        with:
+          persist-credentials: false
       - name: Setup pnpm
         if: steps.guard.outputs.configured == 'true'
         uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9

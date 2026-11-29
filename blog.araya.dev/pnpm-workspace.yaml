@@ -33,3 +33,13 @@ auditConfig:
   # Add GHSA codes only with a justification comment and an expiry date.
   ignoreGhsas: []
 auditLevel: moderate
+
+overrides:
+  # satori pins fflate 0.7.4, which can loop forever on a malformed ZIP64
+  # archive (GHSA-px8p-9vwx-vf98). 0.7.5 is the same minor with only the fix.
+  # Drop this once satori depends on a patched fflate itself.
+  "fflate@<0.7.5": ^0.7.5
+  # rehype-katex and micromark-extension-math still ask for katex ^0.16, which
+  # lacks the GHSA-238p-pmpm-9mq7 fix. Built HTML is identical under 0.18. Drop
+  # this once both depend on katex >=0.18.2 themselves.
+  "katex@<0.18.2": ^0.18.2

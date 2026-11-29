@@ -1,0 +1,26 @@
+/var/logs/*access.log {
+	daily
+	rotate 14
+	missingok
+	notifempty
+	compress
+	# Old workers keep writing to the renamed file until their connections end.
+	delaycompress
+	sharedscripts
+	postrotate
+		# h2o reopens its logs only in a new worker, which a reload starts.
+		if systemctl is-active --quiet h2o; then systemctl reload h2o; fi
+	endscript
+}
+
+/var/logs/h2o-error.log {
+	daily
+	rotate 14
+	missingok
+	notifempty
+	compress
+	delaycompress
+	# The master process hands this file to every worker as stderr and never
+	# reopens it, so renaming it would leave them all writing to the old one.
+	copytruncate
+}

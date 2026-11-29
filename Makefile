@@ -47,12 +47,13 @@ download-access-log: sshkey ## Download access logs to ./logs/prod
 	scp -i ${SSH_KEY_PATH} '${SSH_USER}@${SERVER_IP}:/var/logs/*access*' ${LOG_DIR}/
 
 .PHONY: upload-h2oconf
-upload-h2oconf: sshkey ## Upload the h2o config, systemd unit and certbot hook to the server
+upload-h2oconf: sshkey ## Upload the h2o config, systemd unit, certbot hook and logrotate rule to the server
 	${RSYNC_COMMON} --rsync-path="sudo rsync" ./conf/h2o/ ${SSH_USER}@${SERVER_IP}:/etc/h2o/
 	ssh -i ${SSH_KEY_PATH} ${SSH_USER}@${SERVER_IP} 'set -e; \
 		sudo mkdir -p /var/logs; \
 		sudo install -m644 /etc/h2o/h2o.service /etc/systemd/system/h2o.service; \
 		sudo install -D -m755 /etc/h2o/reload-after-renewal /etc/letsencrypt/renewal-hooks/deploy/reload-h2o; \
+		sudo install -m644 /etc/h2o/logrotate /etc/logrotate.d/h2o; \
 		sudo systemctl daemon-reload'
 
 .PHONY: upload-scripts

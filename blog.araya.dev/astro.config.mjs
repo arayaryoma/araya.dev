@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
+import { unified } from "@astrojs/markdown-remark";
 // https://astro.build/config
 import react from "@astrojs/react";
 import remarkMath from "remark-math";
@@ -18,29 +19,31 @@ export default defineConfig({
   trailingSlash: "ignore",
   integrations: [mdx(), react()],
   markdown: {
-    remarkPlugins: [remarkMath, remarkRenderDemo],
-    // MathML rather than KaTeX's HTML output: it needs neither katex.css nor
-    // the ~270KB of KaTeX webfonts, and it inherits the page's text color, so
-    // the light/dark tokens keep working without a KaTeX-specific override.
-    rehypePlugins: [
-      // Astro parses raw HTML only after the user plugins, but the DSD pass
-      // has to see the <color-swatch> written in .md posts as elements. The
-      // MDX node types pass through untouched; MDX inherits these plugins.
-      [
-        rehypeRaw,
-        {
-          passThrough: [
-            "mdxFlowExpression",
-            "mdxJsxFlowElement",
-            "mdxJsxTextElement",
-            "mdxTextExpression",
-            "mdxjsEsm",
-          ],
-        },
+    processor: unified({
+      remarkPlugins: [remarkMath, remarkRenderDemo],
+      // MathML rather than KaTeX's HTML output: it needs neither katex.css nor
+      // the ~270KB of KaTeX webfonts, and it inherits the page's text color, so
+      // the light/dark tokens keep working without a KaTeX-specific override.
+      rehypePlugins: [
+        // Astro parses raw HTML only after the user plugins, but the DSD pass
+        // has to see the <color-swatch> written in .md posts as elements. The
+        // MDX node types pass through untouched; MDX inherits these plugins.
+        [
+          rehypeRaw,
+          {
+            passThrough: [
+              "mdxFlowExpression",
+              "mdxJsxFlowElement",
+              "mdxJsxTextElement",
+              "mdxTextExpression",
+              "mdxjsEsm",
+            ],
+          },
+        ],
+        rehypeDeclarativeShadowDom,
+        [rehypeKatex, { output: "mathml" }],
       ],
-      rehypeDeclarativeShadowDom,
-      [rehypeKatex, { output: "mathml" }],
-    ],
+    }),
   },
   site: SITE_ORIGIN,
 });

@@ -1,0 +1,18 @@
+[Unit]
+Description=H2O HTTP server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStartPre=/usr/local/bin/h2o -t -c /etc/h2o/h2o.conf
+# Master mode keeps the listening sockets open across SIGHUP, so a reload picks
+# up new config and certificates without dropping connections.
+ExecStart=/usr/local/bin/h2o -m master -c /etc/h2o/h2o.conf
+ExecReload=/usr/local/bin/h2o -t -c /etc/h2o/h2o.conf
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=2
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

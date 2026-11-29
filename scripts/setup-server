@@ -1,61 +1,44 @@
 #!/bin/bash
 
-apt update
+set -euo pipefail
 
-apt install -y \
-	openssh-client \
-	git \
-	wget \
-	libxml2 \
-	libxslt1-dev \
-	libpcre3 \
-	libpcre3-dev \
-	zlib1g \
-	zlib1g-dev \
-	openssl \
-	libssl-dev \
-	libtool \
-	automake \
-	gcc \
+# h2o stopped cutting tagged releases after 2.2.6, which has no HTTP/3, so
+# builds are pinned to a master commit to stay reproducible.
+H2O_COMMIT=d3e43fcf00c3e6b17826b95d2d362d646185918a
+
+apt-get update
+apt-get install -y \
+	bison \
+	ca-certificates \
+	cmake \
 	g++ \
+	gcc \
+	git \
+	libssl-dev \
 	make \
-	mercurial
+	perl \
+	pkg-config \
+	ruby \
+	zlib1g-dev
+
+src="$(mktemp -d)"
+trap 'rm -rf "$src"' EXIT
+
+git init -q "$src"
+git -C "$src" fetch -q --depth 1 https://github.com/h2o/h2o.git "$H2O_COMMIT"
+git -C "$src" checkout -q FETCH_HEAD
+
+# Spelled without -S, -B, --parallel and --install, which the CMake on older
+# Ubuntu LTS releases predates.
+mkdir "$src/build"
+cd "$src/build"
+cmake \
+	-DCMAKE_BUILD_TYPE=Release \
+	-DCMAKE_INSTALL_PREFIX=/usr/local \
+	-DWITH_MRUBY=ON \
+	..
+make -j "$(nproc)"
+make install
+cd /
 
 mkdir -p /var/logs
-
-# Build Nginx with BoringSSL
-
-## Get nginx source
-cd /etc
-wget -O nginx.tar.gz https://github.com/nginx/nginx/archive/refs/tags/release-1.25.1.tar.gz
-mkdir -p /etc/nginx
-tar -xzf nginx.tar.gz -C nginx --strip-components 1
-
-cd /etc/nginx
-
-# hg clone -b quic https://hg.nginx.org/nginx-quic
-git clone --depth 1 https://github.com/openresty/headers-more-nginx-module.git
-git clone --depth 1 https://github.com/flano-yuki/ngx_http_early_hints.git
-git clone --depth 1 https://github.com/google/ngx_brotli.git
-cd ngx_brotli
-git submodule update --init
-
-cd /etc/nginx
-
-./auto/configure --prefix=/etc/nginx \
---conf-path=/etc/nginx/nginx.conf \
---add-dynamic-module=/etc/nginx/headers-more-nginx-module \
---add-dynamic-module=/etc/nginx/ngx_brotli \
---add-dynamic-module=/etc/nginx/ngx_http_early_hints \
---with-http_ssl_module \
---with-http_v2_module \
---with-debug \
---with-http_v3_module \
---with-compat \
---with-cc-opt="-I../boringssl/include" \
---with-ld-opt="-L../boringssl/build/ssl \
--L../boringssl/build/crypto"
- 
- make && make install
- 
- cp /etc/nginx/sbin/nginx /usr/local/sbin

@@ -1,8 +1,7 @@
 version: '3'
 
 services:
-  arayadev_nginx:
-    image: nginx
+  arayadev_h2o:
     build: .
     ports:
       - 8443:443/udp
@@ -12,5 +11,4 @@ services:
       - "./www.araya.dev:/var/www/araya.dev/www.araya.dev"
       - "./playground.araya.dev:/var/www/araya.dev/playground.araya.dev"
       - "./logs:/var/logs"
-      - "./conf/nginx/nginx.local.conf:/etc/nginx/nginx.conf"
-      - "./conf/nginx/share:/etc/nginx/share"
+      - "./conf/h2o:/etc/h2o"

@@ -1,3 +1,5 @@
+mod client_ip;
+
 use std::{
     io::{self, prelude::*, BufReader},
     net::{TcpListener, TcpStream},
@@ -34,14 +36,7 @@ fn handle_connection(mut stream: TcpStream) -> io::Result<()> {
         return Ok(());
     };
 
-    // nginx overwrites X-Forwarded-For with $remote_addr, so the header is the
-    // client's address and never a value the client chose.
-    let contents = http_request_lines
-        .iter()
-        .filter_map(|line| parse_http_field(line))
-        .find(|(key, _)| key.eq_ignore_ascii_case("x-forwarded-for"))
-        .map(|(_, value)| value)
-        .unwrap_or_else(|| peer_ip.to_string());
+    let contents = client_ip::client_ip(&http_request_lines[1..], peer_ip).to_string();
 
     let response = if !request_line.starts_with("GET ") {
         "HTTP/1.1 405 Method Not Allowed\r\ncontent-length: 0\r\nconnection: close\r\n\r\n"
@@ -55,9 +50,4 @@ fn handle_connection(mut stream: TcpStream) -> io::Result<()> {
         "HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\nconnection: close\r\n\r\n".to_string()
     };
     stream.write_all(response.as_bytes())
-}
-
-fn parse_http_field(line: &str) -> Option<(String, String)> {
-    let (key, value) = line.split_once(':')?;
-    Some((key.trim().to_string(), value.trim().to_string()))
 }

@@ -4,6 +4,12 @@
 2. `docker-compose build && docker-compose up -d`
 3. Go to https://local.araya.dev:8443
 
-## Build BoringSSL for ubuntu env
+The first build compiles [H2O](https://github.com/h2o/h2o) from source and takes a few minutes.
 
-`make build-boringssl` will generate lib/boringssl/build.
+## Production server
+
+H2O serves every host; the config lives in `conf/h2o/`.
+
+1. `make upload-scripts`, then run `sudo /scripts/setup-server` on the server to build and install H2O.
+2. `make upload-h2oconf` to put the config and the systemd unit in place.
+3. `make start-prod` on the server. After later config changes, run `make restart-prod` there.

@@ -1,8 +1,0 @@
-#!/bin/bash
-
-cd /etc/boringssl
-rm -rf build
-mkdir -p build
-cd build
-cmake ..
-make

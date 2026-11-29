@@ -3,13 +3,10 @@
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
-  "engines": {
-    "node": "25.x"
-  },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "25.9.0",
+      "version": "26",
       "onFail": "download"
     }
   },

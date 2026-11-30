@@ -1,5 +1,5 @@
 ---
-title: "memo: 99以下のstatus codeはどこでエラーとするのか"
+title: 99以下のstatus codeはどこでエラーとするのか。と、hyperの実装
 tags:
   - memo
   - rust

@@ -148,12 +148,14 @@ export function appPage(blogOrigin: string): Response {
 
         <div class="toolbar" role="toolbar" aria-label="Markdown">
           <button class="toolbar__button" type="button" data-md="heading" title="見出し">H2</button>
-          <button class="toolbar__button" type="button" data-md="bold" title="太字"><strong>B</strong></button>
-          <button class="toolbar__button" type="button" data-md="italic" title="斜体"><em>I</em></button>
-          <button class="toolbar__button" type="button" data-md="link" title="リンク">🔗</button>
-          <button class="toolbar__button" type="button" data-md="code" title="コード">&lt;/&gt;</button>
-          <button class="toolbar__button" type="button" data-md="quote" title="引用">❝</button>
-          <button class="toolbar__button" type="button" data-md="list" title="箇条書き">•</button>
+          <button class="toolbar__button" type="button" data-md="bold" title="太字 (⌘B)"><strong>B</strong></button>
+          <button class="toolbar__button" type="button" data-md="italic" title="斜体 (⌘I)"><em>I</em></button>
+          <button class="toolbar__button" type="button" data-md="link" title="リンク (⌘K)">🔗</button>
+          <button class="toolbar__button" type="button" data-md="code" title="コード (⌘E)">&lt;/&gt;</button>
+          <button class="toolbar__button" type="button" data-md="quote" title="引用 (⌘⇧.)">❝</button>
+          <button class="toolbar__button" type="button" data-md="list" title="箇条書き (⌘⇧8)">•</button>
+          <button class="toolbar__button" type="button" data-md="ordered" title="番号付きリスト (⌘⇧7)">1.</button>
+          <button class="toolbar__button" type="button" data-md="footnote" title="脚注">注</button>
           <button class="toolbar__button" type="button" data-action="upload" title="画像を追加">🖼</button>
           <input class="visually-hidden" type="file" accept="image/*" data-role="file" />
         </div>

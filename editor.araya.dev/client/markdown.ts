@@ -1,5 +1,6 @@
 import DOMPurify from "dompurify";
 import { marked } from "marked";
+import markedFootnote from "marked-footnote";
 import { isDemoFence } from "../../blog.araya.dev/src/elements/demo-fence";
 import { defineElements } from "../../blog.araya.dev/src/elements";
 import { templates } from "../../blog.araya.dev/src/elements/templates";
@@ -17,6 +18,15 @@ marked.use({
     },
   },
 });
+
+// Labels match the blog's remarkRehype options in astro.config.mjs, so the
+// preview reads the same to a screen reader as the published post.
+marked.use(
+  markedFootnote({
+    description: "脚注",
+    backRefLabel: "本文の脚注 {0} に戻る",
+  }),
+);
 
 const allowedAttributes = new Map(
   templates.map(({ tagName, attributes }) => [tagName, new Set(attributes)]),
@@ -68,7 +78,9 @@ export function renderMarkdown(
     );
     image.loading = "lazy";
   }
-  for (const link of fragment.querySelectorAll("a[href]")) {
+  // Footnote links jump within the preview; opening them in a new tab would
+  // land on the editor page with nothing at that anchor.
+  for (const link of fragment.querySelectorAll("a[href]:not([href^='#'])")) {
     link.setAttribute("target", "_blank");
     link.setAttribute("rel", "noreferrer noopener");
   }

@@ -8,7 +8,13 @@ import {
 import { fromDateInput, toDateInput } from "./date";
 import { prepareImage } from "./image";
 import { renderMarkdown } from "./markdown";
-import { applyCommand, insertAtCursor, type Command } from "./toolbar";
+import {
+  applyCommand,
+  handleKeydown,
+  insertAtCursor,
+  pasteLink,
+  type Command,
+} from "./toolbar";
 
 function element<T extends HTMLElement>(selector: string): T {
   const node = document.querySelector<T>(selector);
@@ -642,7 +648,22 @@ editor.addEventListener("keydown", (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key === "s") {
     event.preventDefault();
     void save();
+    return;
   }
+  if (
+    (event.metaKey || event.ctrlKey) &&
+    event.shiftKey &&
+    event.code === "KeyP"
+  ) {
+    event.preventDefault();
+    setPane(panes.dataset.pane === "preview" ? "write" : "preview");
+    return;
+  }
+  handleKeydown(event, editor);
+});
+
+editor.addEventListener("paste", (event) => {
+  pasteLink(event, editor);
 });
 
 window.addEventListener("beforeunload", (event) => {

@@ -163,6 +163,60 @@
   background-color: var(--color-accent);
 }
 
+/* Footnotes. The data attributes are what both remark (the blog) and
+   marked-footnote (the editor preview) emit, so one set of rules covers both. */
+.markdown sup:has(> [data-footnote-ref]) {
+  line-height: 0;
+}
+
+.markdown [data-footnote-ref] {
+  padding-inline: 0.15em;
+  text-decoration: none;
+}
+
+.markdown [data-footnote-ref]::before {
+  content: "[";
+}
+
+.markdown [data-footnote-ref]::after {
+  content: "]";
+}
+
+.markdown [data-footnotes] {
+  margin-block-start: 4em;
+  padding-block-start: 1em;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875em;
+  color: var(--color-text-muted);
+}
+
+/* The heading only names the section for screen readers; the rule above is
+   the visual divider. */
+.markdown [data-footnotes] > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.markdown [data-footnotes] p {
+  margin-block: 0.25em;
+}
+
+.markdown :is([data-footnote-ref], [data-footnotes] li) {
+  scroll-margin-block: 2em;
+}
+
+.markdown [data-footnotes] li:target {
+  color: var(--color-text);
+}
+
+.markdown [data-footnote-backref] {
+  text-decoration: none;
+}
+
 /* rehype-katex wraps math in an inline span even in display mode, so without
    this the equation would sit inside the surrounding text flow. */
 .markdown .katex:has(math[display="block"]) {

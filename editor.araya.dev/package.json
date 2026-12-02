@@ -17,6 +17,7 @@
   "dependencies": {
     "dompurify": "^3.4.18",
     "marked": "^18.2.1",
+    "marked-footnote": "^1.4.0",
     "yaml": "^2.9.1"
   },
   "devDependencies": {

@@ -86,3 +86,11 @@ const readdirRecursively = async (dir, files = []) => {
 # 画像
 
 ![テスト表示用のデフォルトサムネイル画像](/assets/images/default-thumbnail.svg)
+
+# 脚注
+
+本文中の語句に脚注を付けられます[^1]。同じ脚注を何度でも参照でき[^1]、ラベルには名前も使えます[^named]。
+
+[^1]: 脚注の本文です。`↩` で参照元に戻ります。
+
+[^named]: 番号は出現順に振り直されます。

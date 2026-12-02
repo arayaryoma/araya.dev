@@ -21,6 +21,13 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath, remarkRenderDemo],
+      // GFM footnotes are on by default, but their labels default to English.
+      // The editor preview (editor.araya.dev/client/markdown.ts) uses the same.
+      remarkRehype: {
+        footnoteLabel: "脚注",
+        footnoteBackLabel: (referenceIndex) =>
+          `本文の脚注 ${referenceIndex + 1} に戻る`,
+      },
       // MathML rather than KaTeX's HTML output: it needs neither katex.css nor
       // the ~270KB of KaTeX webfonts, and it inherits the page's text color, so
       // the light/dark tokens keep working without a KaTeX-specific override.
